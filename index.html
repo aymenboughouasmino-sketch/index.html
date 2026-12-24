@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visa Guide Portal — Italy (Studies) &amp; Spain (Scientific)</title>
+  <style>
+    /* Base neutral palette & shared design tokens */
+    :root {
+      --bg: #f5f6f4;
+      --surface: #ffffff;
+      --surface-subtle: #f0f2ef;
+      --text: #1f2933;
+      --muted: #5a6672;
+      --border: #d9dee2;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(24, 34, 44, 0.05);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+      /* Default Italy green theme */
+      --accent: #2c6e49;
+      --accent-soft: #eaf3ee;
+      --accent-border: #b6d6c3;
+      --accent-text: #1f4f34;
+    }
+
+    /* Italy theme explicitly scoped */
+    body[data-country="italy"] {
+      --accent: #2c6e49;
+      --accent-soft: #eaf3ee;
+      --accent-border: #b6d6c3;
+      --accent-text: #1f4f34;
+    }
+
+    /* Spain red theme */
+    body[data-country="spain"] {
+      --accent: #b91c1c;
+      --accent-soft: #fdecec;
+      --accent-border: #f0a8a8;
+      --accent-text: #8f1616;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      transition: border-color 0.2s ease;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .site-header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      transition: background 0.2s ease;
+    }
+
+    /* Control Deck (Buttons 1–5) */
+    .control-deck {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .controls-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .control-group-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--text);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Country & Visa Type Buttons */
+    .choice-btn {
+      flex: 1 1 120px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      background: var(--surface-subtle);
+      border-color: #b7c0c8;
+    }
+
+    .choice-btn:focus-visible,
+    .nav-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Active states: Green for Italy, Red for Spain */
+    .choice-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    body[data-country="spain"] .choice-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .sync-note {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Navigation Tabs (Buttons 3, 4, 5) */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: #b7c0c8;
+      background: #e8ece8;
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    body[data-country="spain"] .nav-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .nav-btn .nav-title {
+      font-size: 0.93rem;
+      font-weight: 700;
+    }
+
+    .nav-btn a {
+      color: inherit;
+      text-decoration: underline;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+
+    /* Document list inside button 3 */
+    .simple-doc-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 0.82rem;
+      font-weight: 400;
+      line-height: 1.4;
+      text-align: left;
+    }
+
+    /* Download note inside button 4 */
+    .form-download-note {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      font-weight: 400;
+      line-height: 1.4;
+      opacity: 0.95;
+    }
+
+    /* Flag SVGs */
+    .flag-icon {
+      width: 20px;
+      height: 14px;
+      border-radius: 2px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    /* Main container stays clean with no empty white panels */
+    main {
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 720px) {
+      .controls-top-grid,
+      .nav-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print */
+    @media print {
+      body {
+        background: #fff;
+      }
+      .site-header,
+      .control-deck {
+        box-shadow: none;
+        border-color: #ccc;
+      }
+    }
+  </style>
+</head>
+<body data-country="italy">
+  <div class="container">
+    <!-- Header with dynamic accent border and live status pill -->
+    <header class="site-header">
+      <div class="header-top">
+        <h1>Visa Application Guide</h1>
+        <div class="status-pill" id="statusPill" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="statusText">Italy · Studies Visa (Type C)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Control Deck (Buttons 1–5) -->
+    <section class="control-deck" aria-label="Visa Selection and Guide Controls">
+      <div class="controls-top-grid">
+        <!-- Button 1: Choose Visa Country -->
+        <div>
+          <div class="control-group-label">
+            <span class="step-badge">1</span>
+            <span>Choose Visa Country</span>
+          </div>
+          <div class="btn-row" role="group" aria-label="Visa Country">
+            <button type="button" class="choice-btn active" id="btnItaly" data-country="italy" aria-pressed="true">
+              <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
+                <rect width="1" height="2" x="0" fill="#009246"/>
+                <rect width="1" height="2" x="1" fill="#ffffff"/>
+                <rect width="1" height="2" x="2" fill="#ce2b37"/>
+              </svg>
+              Italy
+            </button>
+            <button type="button" class="choice-btn" id="btnSpain" data-country="spain" aria-pressed="false">
+              <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
+                <rect width="3" height="2" fill="#aa151b"/>
+                <rect width="3" height="1" y="0.5" fill="#f1bf00"/>
+              </svg>
+              Spain
+            </button>
+          </div>
+          <div class="sync-note">Selecting a country automatically sets the matching visa type.</div>
+        </div>
+
+        <!-- Button 2: Visa Type (Auto-synced) -->
+        <div>
+          <div class="control-group-label">
+            <span class="step-badge">2</span>
+            <span>Visa Type</span>
+          </div>
+          <div class="btn-row" role="group" aria-label="Visa Type">
+            <button type="button" class="choice-btn active" id="btnStudies" data-type="studies" aria-pressed="true">
+              Studies
+            </button>
+            <button type="button" class="choice-btn" id="btnScientific" data-type="scientific" aria-pressed="false">
+              Scientific
+            </button>
+          </div>
+          <div class="sync-note" id="syncNote">Auto-synced: Italy → Studies (clicking Scientific switches to Spain).</div>
+        </div>
+      </div>
+
+      <!-- Buttons 3, 4, 5: Navigation Tabs -->
+      <div class="nav-tabs" role="tablist" aria-label="Visa Information Sections">
+        <button type="button" class="nav-btn active" role="tab" id="tabDocs" aria-selected="true" data-tab="docs">
+          <span class="nav-title">3. Visa Document</span>
+          <ul class="simple-doc-list">
+            <li>Doctorate Registration Certificate</li>
+            <li>Proof of University Funding</li>
+            <li>Birth certificate</li>
+            <li>Travel insurance</li>
+            <li>Hotel reservation</li>
+            <li>Invitation letter</li>
+            <li>CNAS</li>
+            <li>Two Photos</li>
+            <li>Passport 1st page copy</li>
+            <li>Passport</li>
+            <li>Printed appointment confirmation</li>
+            <li>CCP account statement</li>
+          </ul>
+        </button>
+
+        <button type="button" class="nav-btn" role="tab" id="tabForms" aria-selected="false" data-tab="forms">
+          <span class="nav-title">4. Formula to Fill</span>
+          <span class="form-download-note">click <a id="formulaDownloadLink" href="https://ambalgeri.esteri.it/wp-content/uploads/2023/06/formulario_visto_schengen__fra-ita.pdf" target="_blank" rel="noopener noreferrer">here</a> to download (<span id="formulaCountryLabel">Italy PDF</span>)</span>
+        </button>
+
+        <button type="button" class="nav-btn" role="tab" id="tabInfo" aria-selected="false" data-tab="info">
+          <span class="nav-title">5. Additional Information</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Clean main area with no empty white panels -->
+    <main aria-live="polite"></main>
+  </div>
+
+  <script>
+    // Configuration for both visa countries and their exact PDF formula URLs
+    const VISA_DATA = {
+      italy: {
+        label: "Italy · Studies Visa (Type C)",
+        syncNote: "Auto-synced: Italy → Studies (clicking Scientific switches to Spain).",
+        formulaUrl: "https://ambalgeri.esteri.it/wp-content/uploads/2023/06/formulario_visto_schengen__fra-ita.pdf",
+        formulaLabel: "Italy PDF"
+      },
+      spain: {
+        label: "Spain · Scientific Visa (Type C)",
+        syncNote: "Auto-synced: Spain → Scientific (clicking Studies switches to Italy).",
+        formulaUrl: "https://algeria.blsspainvisa.com/algiers/assets/pdf/schengen_visa_application_form-french.pdf",
+        formulaLabel: "Spain PDF"
+      }
+    };
+
+    // Application state
+    const state = {
+      country: "italy",
+      visaType: "studies",
+      tab: "docs"
+    };
+
+    // DOM references
+    const btnItaly = document.getElementById("btnItaly");
+    const btnSpain = document.getElementById("btnSpain");
+    const btnStudies = document.getElementById("btnStudies");
+    const btnScientific = document.getElementById("btnScientific");
+    const statusText = document.getElementById("statusText");
+    const syncNote = document.getElementById("syncNote");
+    const tabBtns = document.querySelectorAll(".nav-btn");
+    const formulaDownloadLink = document.getElementById("formulaDownloadLink");
+    const formulaCountryLabel = document.getElementById("formulaCountryLabel");
+
+    /**
+     * Select country and auto-sync visa type:
+     * Italy -> Studies (green theme + Italy PDF)
+     * Spain -> Scientific (red theme + Spain PDF)
+     */
+    function setCountry(country) {
+      state.country = country === "spain" ? "spain" : "italy";
+      state.visaType = state.country === "spain" ? "scientific" : "studies";
+      render();
+    }
+
+    /**
+     * Select visa type and auto-sync country:
+     * Studies -> Italy
+     * Scientific -> Spain
+     */
+    function setVisaType(type) {
+      state.visaType = type === "scientific" ? "scientific" : "studies";
+      state.country = state.visaType === "scientific" ? "spain" : "italy";
+      render();
+    }
+
+    /**
+     * Toggle active state among the three navigation tabs.
+     */
+    function setTab(tab) {
+      state.tab = tab;
+      renderTabs();
+    }
+
+    /**
+     * Update tab button active classes and aria-selected attributes.
+     */
+    function renderTabs() {
+      tabBtns.forEach((btn) => {
+        const isActive = btn.dataset.tab === state.tab;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+    }
+
+    /**
+     * Synchronize body theme, buttons, status pill, sync note, and PDF download link.
+     */
+    function render() {
+      try {
+        const isItaly = state.country === "italy";
+        const cfg = VISA_DATA[state.country];
+
+        // Update theme attribute on body
+        document.body.dataset.country = state.country;
+
+        // Update country buttons
+        btnItaly.classList.toggle("active", isItaly);
+        btnItaly.setAttribute("aria-pressed", String(isItaly));
+        btnSpain.classList.toggle("active", !isItaly);
+        btnSpain.setAttribute("aria-pressed", String(!isItaly));
+
+        // Update visa type buttons
+        btnStudies.classList.toggle("active", state.visaType === "studies");
+        btnStudies.setAttribute("aria-pressed", String(state.visaType === "studies"));
+        btnScientific.classList.toggle("active", state.visaType === "scientific");
+        btnScientific.setAttribute("aria-pressed", String(state.visaType === "scientific"));
+
+        // Update header pill and sync note
+        statusText.textContent = cfg.label;
+        syncNote.textContent = cfg.syncNote;
+
+        // Update PDF download link dynamically for Italy or Spain
+        const countryName = isItaly ? "Italy" : "Spain";
+        const linkTitle = `Download ${countryName} visa formula (PDF)`;
+        formulaDownloadLink.href = cfg.formulaUrl;
+        formulaDownloadLink.title = linkTitle;
+        formulaDownloadLink.setAttribute("aria-label", linkTitle);
+        formulaCountryLabel.textContent = cfg.formulaLabel;
+
+        // Refresh active tab highlight
+        renderTabs();
+      } catch (err) {
+        console.error("Failed to render visa guide state:", err);
+      }
+    }
+
+    // Event bindings for country & visa type synchronization
+    btnItaly.addEventListener("click", () => setCountry("italy"));
+    btnSpain.addEventListener("click", () => setCountry("spain"));
+    btnStudies.addEventListener("click", () => setVisaType("studies"));
+    btnScientific.addEventListener("click", () => setVisaType("scientific"));
+
+    // Event bindings for navigation tabs
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    });
+
+    // Ensure clicking the PDF link opens the URL cleanly without triggering parent tab logic
+    formulaDownloadLink.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+
+    // Initial render: Italy + Studies + Italy PDF link
+    render();
+  </script>
+</body>
+</html>
