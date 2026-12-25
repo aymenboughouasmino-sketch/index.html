@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visa Guide Portal — Italy (Studies) &amp; Spain (Scientific)</title>
+  <title>بوابة دليل التأشيرات — إيطاليا (دراسية) وإسبانيا (علمية)</title>
   <style>
     /* Base neutral palette & shared design tokens */
     :root {
@@ -15,7 +15,7 @@
       --border: #d9dee2;
       --radius: 10px;
       --shadow: 0 2px 10px rgba(24, 34, 44, 0.05);
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font: "Noto Naskh Arabic", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
 
       /* Default Italy green theme */
       --accent: #2c6e49;
@@ -49,7 +49,7 @@
       font-family: var(--font);
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -83,7 +83,7 @@
       margin: 0;
       font-size: 1.4rem;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: 0;
     }
 
     .status-pill {
@@ -132,10 +132,9 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0;
       color: var(--muted);
       margin-bottom: 8px;
     }
@@ -149,7 +148,7 @@
       border-radius: 50%;
       background: var(--text);
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
     }
 
@@ -204,8 +203,9 @@
 
     .sync-note {
       margin-top: 6px;
-      font-size: 0.78rem;
+      font-size: 0.84rem;
       color: var(--muted);
+      text-align: right;
     }
 
     /* Navigation Tabs (Buttons 3, 4, 5) */
@@ -226,7 +226,7 @@
       background: var(--surface-subtle);
       color: var(--text);
       font-family: inherit;
-      text-align: left;
+      text-align: right;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -268,11 +268,12 @@
     /* Document list inside button 3 */
     .simple-doc-list {
       margin: 6px 0 0;
-      padding-left: 18px;
+      padding-right: 18px;
+      padding-left: 0;
       font-size: 0.82rem;
       font-weight: 400;
-      line-height: 1.4;
-      text-align: left;
+      line-height: 1.5;
+      text-align: right;
     }
 
     /* Download note inside button 4 */
@@ -281,7 +282,7 @@
       margin-top: 4px;
       font-size: 0.82rem;
       font-weight: 400;
-      line-height: 1.4;
+      line-height: 1.5;
       opacity: 0.95;
     }
 
@@ -326,65 +327,65 @@
     <!-- Header with dynamic accent border and live status pill -->
     <header class="site-header">
       <div class="header-top">
-        <h1>Visa Application Guide</h1>
+        <h1>دليل طلب التأشيرة</h1>
         <div class="status-pill" id="statusPill" aria-live="polite">
           <span class="status-dot"></span>
-          <span id="statusText">Italy · Studies Visa (Type C)</span>
+          <span id="statusText">إيطاليا · تأشيرة دراسية (النوع C)</span>
         </div>
       </div>
     </header>
 
     <!-- Control Deck (Buttons 1–5) -->
-    <section class="control-deck" aria-label="Visa Selection and Guide Controls">
+    <section class="control-deck" aria-label="أدوات اختيار التأشيرة والدليل">
       <div class="controls-top-grid">
         <!-- Button 1: Choose Visa Country -->
         <div>
           <div class="control-group-label">
             <span class="step-badge">1</span>
-            <span>Choose Visa Country</span>
+            <span>اختر بلد التأشيرة</span>
           </div>
-          <div class="btn-row" role="group" aria-label="Visa Country">
+          <div class="btn-row" role="group" aria-label="بلد التأشيرة">
             <button type="button" class="choice-btn active" id="btnItaly" data-country="italy" aria-pressed="true">
               <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
                 <rect width="1" height="2" x="0" fill="#009246"/>
                 <rect width="1" height="2" x="1" fill="#ffffff"/>
                 <rect width="1" height="2" x="2" fill="#ce2b37"/>
               </svg>
-              Italy
+              إيطاليا
             </button>
             <button type="button" class="choice-btn" id="btnSpain" data-country="spain" aria-pressed="false">
               <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
                 <rect width="3" height="2" fill="#aa151b"/>
                 <rect width="3" height="1" y="0.5" fill="#f1bf00"/>
               </svg>
-              Spain
+              إسبانيا
             </button>
           </div>
-          <div class="sync-note">Selecting a country automatically sets the matching visa type.</div>
+          <div class="sync-note">اختيار البلد يحدّد تلقائيًا نوع التأشيرة المطابق.</div>
         </div>
 
         <!-- Button 2: Visa Type (Auto-synced) -->
         <div>
           <div class="control-group-label">
             <span class="step-badge">2</span>
-            <span>Visa Type</span>
+            <span>نوع التأشيرة</span>
           </div>
-          <div class="btn-row" role="group" aria-label="Visa Type">
+          <div class="btn-row" role="group" aria-label="نوع التأشيرة">
             <button type="button" class="choice-btn active" id="btnStudies" data-type="studies" aria-pressed="true">
-              Studies
+              دراسية
             </button>
             <button type="button" class="choice-btn" id="btnScientific" data-type="scientific" aria-pressed="false">
-              Scientific
+              علمية
             </button>
           </div>
-          <div class="sync-note" id="syncNote">Auto-synced: Italy → Studies (clicking Scientific switches to Spain).</div>
+          <div class="sync-note" id="syncNote">مزامنة تلقائية: إيطاليا ← دراسية (النقر على «علمية» يحوّل إلى إسبانيا).</div>
         </div>
       </div>
 
       <!-- Buttons 3, 4, 5: Navigation Tabs -->
-      <div class="nav-tabs" role="tablist" aria-label="Visa Information Sections">
+      <div class="nav-tabs" role="tablist" aria-label="أقسام معلومات التأشيرة">
         <button type="button" class="nav-btn active" role="tab" id="tabDocs" aria-selected="true" data-tab="docs">
-          <span class="nav-title">3. Visa Document</span>
+          <span class="nav-title">3. وثائق التأشيرة</span>
           <ul class="simple-doc-list">
             <li>شهادة التسجيل في الدكتوراه</li>
             <li>ورقة تمويل التربص من الجامعة</li>
@@ -402,12 +403,12 @@
         </button>
 
         <button type="button" class="nav-btn" role="tab" id="tabForms" aria-selected="false" data-tab="forms">
-          <span class="nav-title">4. Formula to Fill</span>
-          <span class="form-download-note">click <a id="formulaDownloadLink" href="https://ambalgeri.esteri.it/wp-content/uploads/2023/06/formulario_visto_schengen__fra-ita.pdf" target="_blank" rel="noopener noreferrer">here</a> to download (<span id="formulaCountryLabel">Italy PDF</span>)</span>
+          <span class="nav-title">4. الاستمارة المطلوب ملؤها</span>
+          <span class="form-download-note">انقر <a id="formulaDownloadLink" href="https://ambalgeri.esteri.it/wp-content/uploads/2023/06/formulario_visto_schengen__fra-ita.pdf" target="_blank" rel="noopener noreferrer">هنا</a> للتحميل (<span id="formulaCountryLabel">ملف PDF لإيطاليا</span>)</span>
         </button>
 
         <button type="button" class="nav-btn" role="tab" id="tabInfo" aria-selected="false" data-tab="info">
-          <span class="nav-title">5. Additional Information</span>
+          <span class="nav-title">5. معلومات إضافية</span>
         </button>
       </div>
     </section>
@@ -420,16 +421,16 @@
     // Configuration for both visa countries and their exact PDF formula URLs
     const VISA_DATA = {
       italy: {
-        label: "Italy · Studies Visa (Type C)",
-        syncNote: "Auto-synced: Italy → Studies (clicking Scientific switches to Spain).",
+        label: "إيطاليا · تأشيرة دراسية (النوع C)",
+        syncNote: "مزامنة تلقائية: إيطاليا ← دراسية (النقر على «علمية» يحوّل إلى إسبانيا).",
         formulaUrl: "https://ambalgeri.esteri.it/wp-content/uploads/2023/06/formulario_visto_schengen__fra-ita.pdf",
-        formulaLabel: "Italy PDF"
+        formulaLabel: "ملف PDF لإيطاليا"
       },
       spain: {
-        label: "Spain · Scientific Visa (Type C)",
-        syncNote: "Auto-synced: Spain → Scientific (clicking Studies switches to Italy).",
+        label: "إسبانيا · تأشيرة علمية (النوع C)",
+        syncNote: "مزامنة تلقائية: إسبانيا ← علمية (النقر على «دراسية» يحوّل إلى إيطاليا).",
         formulaUrl: "https://algeria.blsspainvisa.com/algiers/assets/pdf/schengen_visa_application_form-french.pdf",
-        formulaLabel: "Spain PDF"
+        formulaLabel: "ملف PDF لإسبانيا"
       }
     };
 
@@ -520,8 +521,8 @@
         syncNote.textContent = cfg.syncNote;
 
         // Update PDF download link dynamically for Italy or Spain
-        const countryName = isItaly ? "Italy" : "Spain";
-        const linkTitle = `Download ${countryName} visa formula (PDF)`;
+        const countryName = isItaly ? "إيطاليا" : "إسبانيا";
+        const linkTitle = `تحميل استمارة تأشيرة ${countryName} (PDF)`;
         formulaDownloadLink.href = cfg.formulaUrl;
         formulaDownloadLink.title = linkTitle;
         formulaDownloadLink.setAttribute("aria-label", linkTitle);
@@ -530,7 +531,7 @@
         // Refresh active tab highlight
         renderTabs();
       } catch (err) {
-        console.error("Failed to render visa guide state:", err);
+        console.error("تعذّر تحديث حالة دليل التأشيرة:", err);
       }
     }
 
