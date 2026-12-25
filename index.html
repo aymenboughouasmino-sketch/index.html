@@ -13,12 +13,13 @@
       --text: #1f2933;
       --muted: #5a6672;
       --border: #d9dee2;
-      --radius: 10px;
-      --shadow: 0 2px 10px rgba(24, 34, 44, 0.05);
+      --radius: 12px;
+      --shadow: 0 2px 12px rgba(24, 34, 44, 0.06);
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
       /* Default Italy green theme */
       --accent: #2c6e49;
+      --accent-hover: #215538;
       --accent-soft: #eaf3ee;
       --accent-border: #b6d6c3;
       --accent-text: #1f4f34;
@@ -27,6 +28,7 @@
     /* Italy theme explicitly scoped */
     body[data-country="italy"] {
       --accent: #2c6e49;
+      --accent-hover: #215538;
       --accent-soft: #eaf3ee;
       --accent-border: #b6d6c3;
       --accent-text: #1f4f34;
@@ -35,6 +37,7 @@
     /* Spain red theme */
     body[data-country="spain"] {
       --accent: #b91c1c;
+      --accent-hover: #991b1b;
       --accent-soft: #fdecec;
       --accent-border: #f0a8a8;
       --accent-text: #8f1616;
@@ -42,6 +45,11 @@
 
     *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    /* Ensure hidden panels always stay hidden even with display: grid/flex */
+    [hidden] {
+      display: none !important;
     }
 
     body {
@@ -54,62 +62,112 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 24px 16px 48px;
     }
 
-    /* Header */
+    /* Hero Header with dynamic country background photos */
     .site-header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--accent);
+      position: relative;
+      overflow: hidden;
+      min-height: 205px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background-color: #162a20;
       border-radius: var(--radius);
-      padding: 20px 24px;
-      box-shadow: var(--shadow);
+      border-bottom: 4px solid var(--accent);
+      padding: 34px 28px;
+      box-shadow: 0 10px 26px rgba(15, 23, 30, 0.16);
       margin-bottom: 18px;
-      transition: border-color 0.2s ease;
+      color: #ffffff;
+      transition: border-color 0.25s ease;
+    }
+
+    /* Two stacked background layers for flicker-free crossfade */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transform: scale(1.02);
+      transition: opacity 0.45s ease, transform 0.6s ease;
+      z-index: 0;
+    }
+
+    .hero-bg--italy {
+      background-color: #163024;
+      background-image:
+        linear-gradient(125deg, rgba(16, 46, 32, 0.80), rgba(15, 23, 30, 0.56)),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_in_rome.jpg?width=1600");
+    }
+
+    .hero-bg--spain {
+      background-color: #3d1212;
+      background-image:
+        linear-gradient(125deg, rgba(102, 16, 16, 0.80), rgba(18, 20, 26, 0.56)),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Gran_V%C3%ADa_%28Madrid%29_1.jpg?width=1600");
+    }
+
+    body[data-country="italy"] .hero-bg--italy,
+    body[data-country="spain"] .hero-bg--spain {
+      opacity: 1;
+      transform: scale(1);
     }
 
     .header-top {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
+    }
+
+    .hero-text {
+      max-width: 580px;
     }
 
     .site-header h1 {
       margin: 0;
-      font-size: 1.4rem;
-      font-weight: 700;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
       letter-spacing: -0.015em;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
+      padding: 8px 14px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       color: var(--accent-text);
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.85rem;
+      font-weight: 700;
       white-space: nowrap;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(6px);
+      transition: color 0.2s ease;
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--accent);
       transition: background 0.2s ease;
+      flex-shrink: 0;
     }
 
-    /* Control Deck (Buttons 1–5) */
+    /* Control Deck (Sections 1–5) */
     .control-deck {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -183,19 +241,15 @@
     }
 
     .choice-btn:focus-visible,
-    .nav-btn:focus-visible {
+    .nav-btn:focus-visible,
+    .booking-btn:focus-visible,
+    .hostel-name-link:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
     /* Active states: Green for Italy, Red for Spain */
     .choice-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    body[data-country="spain"] .choice-btn.active {
       background: var(--accent);
       border-color: var(--accent);
       color: #ffffff;
@@ -209,7 +263,7 @@
       text-align: right;
     }
 
-    /* Navigation Tabs (Buttons 3, 4, 5) */
+    /* Navigation Tabs (Sections 3, 4, 5) */
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -243,12 +297,6 @@
       color: #ffffff;
     }
 
-    body[data-country="spain"] .nav-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
     .nav-btn .nav-title {
       font-size: 0.93rem;
       font-weight: 700;
@@ -277,7 +325,7 @@
       text-align: right;
     }
 
-    /* Download note inside button 4 */
+    /* Download note inside section 4 */
     .form-download-note {
       display: block;
       margin-top: 4px;
@@ -296,17 +344,192 @@
       flex-shrink: 0;
     }
 
-    /* Main container stays clean with no empty white panels */
-    main {
+    /* Recommended Hostels Section */
+    .hostels-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-top: 18px;
+      transition: border-color 0.2s ease;
+    }
+
+    .hostels-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hostels-header h2 {
       margin: 0;
-      padding: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--accent-text);
+    }
+
+    .hostels-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .hostels-count-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hostels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .hostel-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hostel-card:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(24, 34, 44, 0.08);
+    }
+
+    .hostel-card-top {
+      margin-bottom: 14px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .city-tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .female-only-tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #fdf2f8;
+      border: 1px solid #f5b6d8;
+      color: #9d174d;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .female-dorm-tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #f5f3ff;
+      border: 1px solid #c4b5fd;
+      color: #5b21b6;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .hostel-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.03rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .hostel-name-link {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .hostel-name-link:hover {
+      color: var(--accent-text);
+      text-decoration: underline;
+    }
+
+    .hostel-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .booking-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+
+    .booking-btn:hover {
+      background: var(--accent-hover);
     }
 
     /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .hostels-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 720px) {
+      .site-header {
+        min-height: 185px;
+        padding: 28px 20px;
+      }
+
       .controls-top-grid,
-      .nav-tabs {
+      .nav-tabs,
+      .hostels-grid {
         grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
       }
     }
 
@@ -315,8 +538,20 @@
       body {
         background: #fff;
       }
-      .site-header,
-      .control-deck {
+      .site-header {
+        box-shadow: none;
+        color: #000;
+        background: #f5f5f5;
+      }
+      .hero-bg {
+        display: none;
+      }
+      .site-header h1 {
+        color: #000;
+        text-shadow: none;
+      }
+      .control-deck,
+      .hostels-section {
         box-shadow: none;
         border-color: #ccc;
       }
@@ -325,10 +560,16 @@
 </head>
 <body data-country="italy">
   <div class="container">
-    <!-- Header with dynamic accent border and live status pill -->
-    <header class="site-header">
+    <!-- Hero Header with dynamic Italy/Spain background -->
+    <header class="site-header" id="visaPortalHero">
+      <div class="hero-bg hero-bg--italy" aria-hidden="true"></div>
+      <div class="hero-bg hero-bg--spain" aria-hidden="true"></div>
+
       <div class="header-top">
-        <h1>دليل طلب التأشيرة</h1>
+        <div class="hero-text">
+          <h1>دليل طلب التأشيرة</h1>
+        </div>
+
         <div class="status-pill" id="statusPill" aria-live="polite">
           <span class="status-dot"></span>
           <span id="statusText">إيطاليا · تأشيرة دراسية (النوع C)</span>
@@ -336,10 +577,10 @@
       </div>
     </header>
 
-    <!-- Control Deck (Buttons 1–5) -->
+    <!-- Control Deck (Sections 1–5) -->
     <section class="control-deck" aria-label="عناصر التحكم في اختيار التأشيرة والدليل">
       <div class="controls-top-grid">
-        <!-- Button 1: Choose Visa Country -->
+        <!-- Step 1: Choose Visa Country -->
         <div>
           <div class="control-group-label">
             <span class="step-badge">1</span>
@@ -362,10 +603,10 @@
               إسبانيا
             </button>
           </div>
-          <div class="sync-note" lang="ar">اختيار البلد يحدّد تلقائيًا نوع التأشيرة المطابق.</div>
+          <div class="sync-note" lang="ar">اختيار البلد يحدّد تلقائيًا نوع التأشيرة.</div>
         </div>
 
-        <!-- Button 2: Visa Type (Auto-synced) -->
+        <!-- Step 2: Visa Type (Auto-synced) -->
         <div>
           <div class="control-group-label">
             <span class="step-badge">2</span>
@@ -383,9 +624,9 @@
         </div>
       </div>
 
-      <!-- Buttons 3, 4, 5: Navigation Tabs -->
+      <!-- Sections 3, 4, 5: Navigation Tabs (div[role="tab"] avoids invalid nested <a> inside <button>) -->
       <div class="nav-tabs" role="tablist" aria-label="أقسام معلومات التأشيرة">
-        <button type="button" class="nav-btn active" role="tab" id="tabDocs" aria-selected="true" data-tab="docs">
+        <div class="nav-btn active" role="tab" tabindex="0" id="tabDocs" aria-selected="true" data-tab="docs">
           <span class="nav-title">3. وثائق التأشيرة</span>
           <ul class="simple-doc-list">
             <li>شهادة التسجيل في الدكتوراه بالفرنسية</li>
@@ -402,29 +643,170 @@
             <li>ورقة الموعد المحجوز عبر التطبيق</li>
             <li>كشف حساب بريدي لمدة 6 أشهر</li>
           </ul>
-        </button>
+        </div>
 
-        <button type="button" class="nav-btn" role="tab" id="tabForms" aria-selected="false" data-tab="forms">
+        <div class="nav-btn" role="tab" tabindex="-1" id="tabForms" aria-selected="false" data-tab="forms">
           <span class="nav-title">4. الاستمارة المطلوب تعبئتها</span>
           <span class="form-download-note">انقر <a id="formulaDownloadLink" href="https://ambalgeri.esteri.it/wp-content/uploads/2023/06/formulario_visto_schengen__fra-ita.pdf" target="_blank" rel="noopener noreferrer">هنا</a> للتحميل (<span id="formulaCountryLabel">ملف PDF لإيطاليا</span>)</span>
-        </button>
+        </div>
 
-        <button type="button" class="nav-btn" role="tab" id="tabInfo" aria-selected="false" data-tab="info">
+        <div class="nav-btn" role="tab" tabindex="-1" id="tabInfo" aria-selected="false" data-tab="info">
           <span class="nav-title">5. معلومات إضافية</span>
           <ul class="simple-doc-list">
             <li id="extraInfoCountry">يمكنك حجز موعد عبر تطبيق VFS Global لفيزا إيطاليا باستخدام بطاقتك الذهبية.</li>
             <li>تواريخ ورقة تمويل التربص، رسالة الاستقبال، Billet telex، وضمان السفر يجب أن تكون متطابقة.</li>
           </ul>
-        </button>
+        </div>
       </div>
     </section>
 
-    <!-- Clean main area with no empty white panels -->
-    <main aria-live="polite"></main>
+    <!-- Main area: Country-filtered Recommended Hostels with Booking.com links -->
+    <main aria-live="polite">
+      <section class="hostels-section" id="recommendedHostels" aria-labelledby="hostelsHeading">
+        <div class="hostels-header">
+          <div>
+            <h2 id="hostelsHeading">بيوت الشباب المقترحة — روما (إيطاليا)</h2>
+            <p class="hostels-subtitle">خيارات إقامة شائعة للطلاب والباحثين عبر Booking.com — يُنصح بالتحقق من سياسة الإلغاء والحجز قبل تقديم الملف.</p>
+          </div>
+          <span class="hostels-count-badge" id="hostelsCount">3 خيارات في إيطاليا</span>
+        </div>
+
+        <!-- Italy Hostels (shown ONLY when Italy is selected) -->
+        <div class="hostels-grid" data-country-panel="italy">
+          <article class="hostel-card">
+            <div class="hostel-card-top">
+              <div class="card-tags">
+                <span class="city-tag">روما · إيطاليا</span>
+                <span class="female-only-tag">للإناث فقط</span>
+              </div>
+              <h3>
+                <a class="hostel-name-link" href="https://www.booking.com/hotel/it/destination-in-rome-roma2.html" target="_blank" rel="noopener noreferrer">Destination in Rome</a>
+              </h3>
+              <p class="hostel-desc">روما · بيت شباب للإناث فقط — يُرجى مراجعة الموقع والمرافق والتوفر وسياسة الإلغاء عبر الرابط.</p>
+            </div>
+            <a class="booking-btn" href="https://www.booking.com/hotel/it/destination-in-rome-roma2.html" target="_blank" rel="noopener noreferrer" aria-label="عرض Destination in Rome (للإناث فقط) على Booking.com (يفتح في نافذة جديدة)">
+              عرض على Booking.com <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="hostel-card">
+            <div class="hostel-card-top">
+              <div class="card-tags">
+                <span class="city-tag">روما · إيطاليا</span>
+                <span class="female-only-tag">للإناث فقط</span>
+              </div>
+              <h3>
+                <a class="hostel-name-link" href="https://www.booking.com/hotel/it/comfort-inn-roma-termini.html" target="_blank" rel="noopener noreferrer">Comfort Inn Rome</a>
+              </h3>
+              <p class="hostel-desc">روما · بيت شباب للإناث فقط — يُرجى مراجعة الموقع والمرافق والتوفر وسياسة الإلغاء عبر الرابط.</p>
+            </div>
+            <a class="booking-btn" href="https://www.booking.com/hotel/it/comfort-inn-roma-termini.html" target="_blank" rel="noopener noreferrer" aria-label="عرض Comfort Inn Rome (للإناث فقط) على Booking.com (يفتح في نافذة جديدة)">
+              عرض على Booking.com <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="hostel-card">
+            <div class="hostel-card-top">
+              <div class="card-tags">
+                <span class="city-tag">روما · إيطاليا</span>
+              </div>
+              <h3>
+                <a class="hostel-name-link" href="https://www.booking.com/hotel/it/mh-giorgi.html" target="_blank" rel="noopener noreferrer">Giorgi Hotel</a>
+              </h3>
+              <p class="hostel-desc">روما · خيار إقامة عبر Booking.com — يُرجى مراجعة الموقع والمرافق والتوفر وسياسة الإلغاء عبر الرابط.</p>
+            </div>
+            <a class="booking-btn" href="https://www.booking.com/hotel/it/mh-giorgi.html" target="_blank" rel="noopener noreferrer" aria-label="عرض Giorgi Hotel على Booking.com (يفتح في نافذة جديدة)">
+              عرض على Booking.com <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        </div>
+
+        <!-- Spain Hostels (shown ONLY when Spain is selected) -->
+        <div class="hostels-grid" data-country-panel="spain" hidden>
+          <article class="hostel-card">
+            <div class="hostel-card-top">
+              <div class="card-tags">
+                <span class="city-tag">مدريد · إسبانيا</span>
+              </div>
+              <h3>
+                <a class="hostel-name-link" href="https://www.booking.com/hotel/es/the-loft-hostel-lavapies.html" target="_blank" rel="noopener noreferrer">The Loft House Madrid</a>
+              </h3>
+              <p class="hostel-desc">مدريد (حي لافابييس) · يوفّر عادةً غرفة جماعية للإناث فقط (12 سريرًا) — يُرجى التحقق من التوفر لتاريخ حجزك وسياسة الإلغاء عبر الرابط.</p>
+            </div>
+            <a class="booking-btn" href="https://www.booking.com/hotel/es/the-loft-hostel-lavapies.html" target="_blank" rel="noopener noreferrer" aria-label="عرض The Loft House Madrid على Booking.com (يفتح في نافذة جديدة)">
+              عرض على Booking.com <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="hostel-card">
+            <div class="hostel-card-top">
+              <div class="card-tags">
+                <span class="city-tag">مدريد · إسبانيا</span>
+              </div>
+              <h3>
+                <a class="hostel-name-link" href="https://www.booking.com/hotel/es/petit-hostel.html" target="_blank" rel="noopener noreferrer">Petit Hostel La Latina</a>
+              </h3>
+              <p class="hostel-desc">مدريد · يوفّر عادةً غرفة جماعية للإناث فقط (8 أسرّة) — يُرجى التحقق من التوفر لتاريخ حجزك وسياسة الإلغاء عبر الرابط.</p>
+            </div>
+            <a class="booking-btn" href="https://www.booking.com/hotel/es/petit-hostel.html" target="_blank" rel="noopener noreferrer" aria-label="عرض Petit Hostel La Latina على Booking.com (يفتح في نافذة جديدة)">
+              عرض على Booking.com <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="hostel-card">
+            <div class="hostel-card-top">
+              <div class="card-tags">
+                <span class="city-tag">مدريد · إسبانيا</span>
+                <span class="female-dorm-tag">غرف جماعية للإناث عادةً</span>
+              </div>
+              <h3>
+                <a class="hostel-name-link" href="https://www.booking.com/hotel/es/bluesock-hostels-madrid.html" target="_blank" rel="noopener noreferrer">Room Gran Vía</a>
+              </h3>
+              <p class="hostel-desc">مدريد · يوفّر عادةً غرفًا جماعية للإناث فقط — يُرجى التحقق من التوفر الفعلي لتاريخ حجزك وسياسة الإلغاء عبر الرابط.</p>
+            </div>
+            <a class="booking-btn" href="https://www.booking.com/hotel/es/bluesock-hostels-madrid.html" target="_blank" rel="noopener noreferrer" aria-label="عرض Room Gran Vía على Booking.com (يفتح في نافذة جديدة)">
+              عرض على Booking.com <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="hostel-card">
+            <div class="hostel-card-top">
+              <div class="card-tags">
+                <span class="city-tag">مدريد · إسبانيا</span>
+                <span class="female-dorm-tag">غرف جماعية للإناث عادةً</span>
+              </div>
+              <h3>
+                <a class="hostel-name-link" href="https://www.booking.com/hotel/es/toc-hostel-madrid.html" target="_blank" rel="noopener noreferrer">TOC Hostel Madrid</a>
+              </h3>
+              <p class="hostel-desc">مدريد · يوفّر عادةً غرفًا جماعية للإناث فقط — يُرجى التحقق من التوفر الفعلي لتاريخ حجزك وسياسة الإلغاء عبر الرابط.</p>
+            </div>
+            <a class="booking-btn" href="https://www.booking.com/hotel/es/toc-hostel-madrid.html" target="_blank" rel="noopener noreferrer" aria-label="عرض TOC Hostel Madrid على Booking.com (يفتح في نافذة جديدة)">
+              عرض على Booking.com <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="hostel-card">
+            <div class="hostel-card-top">
+              <div class="card-tags">
+                <span class="city-tag">مدريد · إسبانيا</span>
+                <span class="female-dorm-tag">غرف جماعية للإناث عادةً</span>
+              </div>
+              <h3>
+                <a class="hostel-name-link" href="https://www.booking.com/hotel/es/safestay-madrid.html" target="_blank" rel="noopener noreferrer">Safestay Madrid Central</a>
+              </h3>
+              <p class="hostel-desc">مدريد · يوفّر عادةً غرفًا جماعية للإناث فقط — يُرجى التحقق من التوفر الفعلي لتاريخ حجزك وسياسة الإلغاء عبر الرابط.</p>
+            </div>
+            <a class="booking-btn" href="https://www.booking.com/hotel/es/safestay-madrid.html" target="_blank" rel="noopener noreferrer" aria-label="عرض Safestay Madrid Central على Booking.com (يفتح في نافذة جديدة)">
+              عرض على Booking.com <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        </div>
+      </section>
+    </main>
   </div>
 
   <script>
-    // Configuration for both visa countries, PDF formula URLs, and country-specific booking info
+    // Configuration for both visa countries, PDF formula URLs, booking info, and hostels header
     const VISA_DATA = {
       italy: {
         label: "إيطاليا · تأشيرة دراسية (النوع C)",
@@ -432,7 +814,9 @@
         formulaUrl: "https://ambalgeri.esteri.it/wp-content/uploads/2023/06/formulario_visto_schengen__fra-ita.pdf",
         formulaLabel: "ملف PDF لإيطاليا",
         countryName: "إيطاليا",
-        bookingInfo: "يمكنك حجز موعد عبر تطبيق VFS Global لفيزا إيطاليا باستخدام بطاقتك الذهبية."
+        bookingInfo: "يمكنك حجز موعد عبر تطبيق VFS Global لفيزا إيطاليا باستخدام بطاقتك الذهبية.",
+        hostelsHeading: "بيوت الشباب المقترحة — روما (إيطاليا)",
+        hostelsCount: "3 خيارات في إيطاليا"
       },
       spain: {
         label: "إسبانيا · تأشيرة علمية (النوع C)",
@@ -440,7 +824,9 @@
         formulaUrl: "https://algeria.blsspainvisa.com/algiers/assets/pdf/schengen_visa_application_form-french.pdf",
         formulaLabel: "ملف PDF لإسبانيا",
         countryName: "إسبانيا",
-        bookingInfo: "يمكنك حجز موعد عبر موقع BLS international لفيزا إسبانيا."
+        bookingInfo: "يمكنك حجز موعد عبر موقع BLS international لفيزا إسبانيا.",
+        hostelsHeading: "بيوت الشباب المقترحة — مدريد (إسبانيا)",
+        hostelsCount: "5 خيارات في إسبانيا"
       }
     };
 
@@ -462,32 +848,63 @@
     const formulaDownloadLink = document.getElementById("formulaDownloadLink");
     const formulaCountryLabel = document.getElementById("formulaCountryLabel");
     const extraInfoCountry = document.getElementById("extraInfoCountry");
+    const hostelsHeading = document.getElementById("hostelsHeading");
+    const hostelsCount = document.getElementById("hostelsCount");
+    const hostelPanels = document.querySelectorAll("[data-country-panel]");
 
+    /**
+     * Select country and auto-sync visa type.
+     */
     function setCountry(country) {
       state.country = country === "spain" ? "spain" : "italy";
       state.visaType = state.country === "spain" ? "scientific" : "studies";
       render();
     }
 
+    /**
+     * Select visa type and auto-sync country.
+     */
     function setVisaType(type) {
       state.visaType = type === "scientific" ? "scientific" : "studies";
       state.country = state.visaType === "scientific" ? "spain" : "italy";
       render();
     }
 
+    /**
+     * Update active navigation tab.
+     */
     function setTab(tab) {
       state.tab = tab;
       renderTabs();
     }
 
+    /**
+     * Render tab active states, tabindex, and ARIA attributes.
+     */
     function renderTabs() {
       tabBtns.forEach((btn) => {
         const isActive = btn.dataset.tab === state.tab;
         btn.classList.toggle("active", isActive);
         btn.setAttribute("aria-selected", String(isActive));
+        btn.setAttribute("tabindex", isActive ? "0" : "-1");
       });
     }
 
+    /**
+     * Show ONLY the hostel panel for the currently selected country.
+     */
+    function renderHostels(cfg) {
+      hostelsHeading.textContent = cfg.hostelsHeading;
+      hostelsCount.textContent = cfg.hostelsCount;
+
+      hostelPanels.forEach((panel) => {
+        panel.hidden = panel.dataset.countryPanel !== state.country;
+      });
+    }
+
+    /**
+     * Render full UI state.
+     */
     function render() {
       try {
         const isItaly = state.country === "italy";
@@ -517,6 +934,7 @@
         extraInfoCountry.textContent = cfg.bookingInfo;
 
         renderTabs();
+        renderHostels(cfg);
       } catch (err) {
         console.error("تعذّر تحديث حالة دليل التأشيرة:", err);
       }
@@ -529,6 +947,12 @@
 
     tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => setTab(btn.dataset.tab));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setTab(btn.dataset.tab);
+        }
+      });
     });
 
     formulaDownloadLink.addEventListener("click", (e) => {
