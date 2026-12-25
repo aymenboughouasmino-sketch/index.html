@@ -420,7 +420,7 @@
 
         <button type="button" class="nav-btn" role="tab" id="tabInfo" aria-selected="false" data-tab="info">
           <span class="nav-title">5. معلومات إضافية</span>
-          <span class="extra-info-note">يمكنك حجز موعد عبر تطبيق VFS Global لفيزا إيطاليا باستخدام بطاقتك الذهبية أو موقع BLS international لفيزا اسبانيا.</span>
+          <span class="extra-info-note" id="extraInfoNote">يمكنك حجز موعد عبر تطبيق VFS Global لفيزا إيطاليا باستخدام بطاقتك الذهبية.</span>
         </button>
       </div>
     </section>
@@ -430,21 +430,23 @@
   </div>
 
   <script>
-    // Configuration for both visa countries and their exact PDF formula URLs
+    // Configuration for both visa countries, PDF formula URLs, and extra info
     const VISA_DATA = {
       italy: {
         label: "إيطاليا · تأشيرة دراسية (النوع C)",
         syncNote: "مزامنة تلقائية: إيطاليا ← دراسية (النقر على «علمية» يحوّل إلى إسبانيا).",
         formulaUrl: "https://ambalgeri.esteri.it/wp-content/uploads/2023/06/formulario_visto_schengen__fra-ita.pdf",
         formulaLabel: "ملف PDF لإيطاليا",
-        countryName: "إيطاليا"
+        countryName: "إيطاليا",
+        extraInfo: "يمكنك حجز موعد عبر تطبيق VFS Global لفيزا إيطاليا باستخدام بطاقتك الذهبية."
       },
       spain: {
         label: "إسبانيا · تأشيرة علمية (النوع C)",
         syncNote: "مزامنة تلقائية: إسبانيا ← علمية (النقر على «دراسية» يحوّل إلى إيطاليا).",
         formulaUrl: "https://algeria.blsspainvisa.com/algiers/assets/pdf/schengen_visa_application_form-french.pdf",
         formulaLabel: "ملف PDF لإسبانيا",
-        countryName: "إسبانيا"
+        countryName: "إسبانيا",
+        extraInfo: "يمكنك حجز موعد عبر موقع BLS international لفيزا إسبانيا."
       }
     };
 
@@ -465,11 +467,12 @@
     const tabBtns = document.querySelectorAll(".nav-btn");
     const formulaDownloadLink = document.getElementById("formulaDownloadLink");
     const formulaCountryLabel = document.getElementById("formulaCountryLabel");
+    const extraInfoNote = document.getElementById("extraInfoNote");
 
     /**
      * Select country and auto-sync visa type:
-     * Italy -> Studies (green theme + Italy PDF)
-     * Spain -> Scientific (red theme + Spain PDF)
+     * Italy -> Studies (green theme + Italy PDF + Italy info)
+     * Spain -> Scientific (red theme + Spain PDF + Spain info)
      */
     function setCountry(country) {
       state.country = country === "spain" ? "spain" : "italy";
@@ -508,7 +511,7 @@
     }
 
     /**
-     * Synchronize body theme, buttons, status pill, sync note, and PDF download link.
+     * Synchronize body theme, buttons, status pill, sync note, PDF download link, and extra info.
      */
     function render() {
       try {
@@ -541,6 +544,9 @@
         formulaDownloadLink.setAttribute("aria-label", linkTitle);
         formulaCountryLabel.textContent = cfg.formulaLabel;
 
+        // Update additional info dynamically for Italy or Spain
+        extraInfoNote.textContent = cfg.extraInfo;
+
         // Refresh active tab highlight
         renderTabs();
       } catch (err) {
@@ -564,7 +570,7 @@
       e.stopPropagation();
     });
 
-    // Initial render: Italy + Studies + Italy PDF link
+    // Initial render: Italy + Studies + Italy PDF link + Italy extra info
     render();
   </script>
 </body>
