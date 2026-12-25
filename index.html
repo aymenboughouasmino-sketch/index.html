@@ -266,29 +266,19 @@
       outline-offset: 2px;
     }
 
-    /* Document list inside button 3 */
+    /* Document & extra info lists */
     .simple-doc-list {
       margin: 6px 0 0;
       padding-right: 18px;
       padding-left: 0;
       font-size: 0.82rem;
       font-weight: 400;
-      line-height: 1.4;
+      line-height: 1.45;
       text-align: right;
     }
 
     /* Download note inside button 4 */
     .form-download-note {
-      display: block;
-      margin-top: 4px;
-      font-size: 0.82rem;
-      font-weight: 400;
-      line-height: 1.4;
-      opacity: 0.95;
-    }
-
-    /* Additional info inside button 5 */
-    .extra-info-note {
       display: block;
       margin-top: 4px;
       font-size: 0.82rem;
@@ -398,12 +388,13 @@
         <button type="button" class="nav-btn active" role="tab" id="tabDocs" aria-selected="true" data-tab="docs">
           <span class="nav-title">3. وثائق التأشيرة</span>
           <ul class="simple-doc-list">
-            <li>شهادة التسجيل في الدكتوراه</li>
+            <li>شهادة التسجيل في الدكتوراه بالفرنسية</li>
             <li>ورقة تمويل التربص من الجامعة</li>
             <li>شهادة الميلاد بالفرنسية</li>
-            <li>ضمان السفر من وكالات التأمين</li>
-            <li>حجز فندقي</li>
-            <li>رسالة الاستقبال</li>
+            <li>ضمان السفر من وكالة التأمين يغطي كل مدة التربص</li>
+            <li>حجز فندقي نصف مدة التربص (في حالة تربص يساوي أو أقل من شهر)</li>
+            <li>تذكرة طيران مؤقتة (billet télex)</li>
+            <li>رسالة استقبال بالفرنسية أو الانجليزية ممضاة الكترونيا تحدد فترة التربص</li>
             <li>شهادة الانتساب (CNAS)</li>
             <li>صورتين شمسيتين خاصتين بالفيزا</li>
             <li>نسخة لمعلومات جواز السفر</li>
@@ -420,7 +411,10 @@
 
         <button type="button" class="nav-btn" role="tab" id="tabInfo" aria-selected="false" data-tab="info">
           <span class="nav-title">5. معلومات إضافية</span>
-          <span class="extra-info-note" id="extraInfoNote">يمكنك حجز موعد عبر تطبيق VFS Global لفيزا إيطاليا باستخدام بطاقتك الذهبية.</span>
+          <ul class="simple-doc-list">
+            <li id="extraInfoCountry">يمكنك حجز موعد عبر تطبيق VFS Global لفيزا إيطاليا باستخدام بطاقتك الذهبية.</li>
+            <li>تواريخ ورقة تمويل التربص، رسالة الاستقبال، Billet telex، وضمان السفر يجب أن تكون متطابقة.</li>
+          </ul>
         </button>
       </div>
     </section>
@@ -430,7 +424,7 @@
   </div>
 
   <script>
-    // Configuration for both visa countries, PDF formula URLs, and extra info
+    // Configuration for both visa countries, PDF formula URLs, and country-specific booking info
     const VISA_DATA = {
       italy: {
         label: "إيطاليا · تأشيرة دراسية (النوع C)",
@@ -438,7 +432,7 @@
         formulaUrl: "https://ambalgeri.esteri.it/wp-content/uploads/2023/06/formulario_visto_schengen__fra-ita.pdf",
         formulaLabel: "ملف PDF لإيطاليا",
         countryName: "إيطاليا",
-        extraInfo: "يمكنك حجز موعد عبر تطبيق VFS Global لفيزا إيطاليا باستخدام بطاقتك الذهبية."
+        bookingInfo: "يمكنك حجز موعد عبر تطبيق VFS Global لفيزا إيطاليا باستخدام بطاقتك الذهبية."
       },
       spain: {
         label: "إسبانيا · تأشيرة علمية (النوع C)",
@@ -446,7 +440,7 @@
         formulaUrl: "https://algeria.blsspainvisa.com/algiers/assets/pdf/schengen_visa_application_form-french.pdf",
         formulaLabel: "ملف PDF لإسبانيا",
         countryName: "إسبانيا",
-        extraInfo: "يمكنك حجز موعد عبر موقع BLS international لفيزا إسبانيا."
+        bookingInfo: "يمكنك حجز موعد عبر موقع BLS international لفيزا إسبانيا."
       }
     };
 
@@ -467,41 +461,25 @@
     const tabBtns = document.querySelectorAll(".nav-btn");
     const formulaDownloadLink = document.getElementById("formulaDownloadLink");
     const formulaCountryLabel = document.getElementById("formulaCountryLabel");
-    const extraInfoNote = document.getElementById("extraInfoNote");
+    const extraInfoCountry = document.getElementById("extraInfoCountry");
 
-    /**
-     * Select country and auto-sync visa type:
-     * Italy -> Studies (green theme + Italy PDF + Italy info)
-     * Spain -> Scientific (red theme + Spain PDF + Spain info)
-     */
     function setCountry(country) {
       state.country = country === "spain" ? "spain" : "italy";
       state.visaType = state.country === "spain" ? "scientific" : "studies";
       render();
     }
 
-    /**
-     * Select visa type and auto-sync country:
-     * Studies -> Italy
-     * Scientific -> Spain
-     */
     function setVisaType(type) {
       state.visaType = type === "scientific" ? "scientific" : "studies";
       state.country = state.visaType === "scientific" ? "spain" : "italy";
       render();
     }
 
-    /**
-     * Toggle active state among the three navigation tabs.
-     */
     function setTab(tab) {
       state.tab = tab;
       renderTabs();
     }
 
-    /**
-     * Update tab button active classes and aria-selected attributes.
-     */
     function renderTabs() {
       tabBtns.forEach((btn) => {
         const isActive = btn.dataset.tab === state.tab;
@@ -510,67 +488,53 @@
       });
     }
 
-    /**
-     * Synchronize body theme, buttons, status pill, sync note, PDF download link, and extra info.
-     */
     function render() {
       try {
         const isItaly = state.country === "italy";
         const cfg = VISA_DATA[state.country];
 
-        // Update theme attribute on body
         document.body.dataset.country = state.country;
 
-        // Update country buttons
         btnItaly.classList.toggle("active", isItaly);
         btnItaly.setAttribute("aria-pressed", String(isItaly));
         btnSpain.classList.toggle("active", !isItaly);
         btnSpain.setAttribute("aria-pressed", String(!isItaly));
 
-        // Update visa type buttons
         btnStudies.classList.toggle("active", state.visaType === "studies");
         btnStudies.setAttribute("aria-pressed", String(state.visaType === "studies"));
         btnScientific.classList.toggle("active", state.visaType === "scientific");
         btnScientific.setAttribute("aria-pressed", String(state.visaType === "scientific"));
 
-        // Update header pill and sync note
         statusText.textContent = cfg.label;
         syncNote.textContent = cfg.syncNote;
 
-        // Update PDF download link dynamically for Italy or Spain
         const linkTitle = `تحميل استمارة تأشيرة ${cfg.countryName} (PDF)`;
         formulaDownloadLink.href = cfg.formulaUrl;
         formulaDownloadLink.title = linkTitle;
         formulaDownloadLink.setAttribute("aria-label", linkTitle);
         formulaCountryLabel.textContent = cfg.formulaLabel;
 
-        // Update additional info dynamically for Italy or Spain
-        extraInfoNote.textContent = cfg.extraInfo;
+        extraInfoCountry.textContent = cfg.bookingInfo;
 
-        // Refresh active tab highlight
         renderTabs();
       } catch (err) {
         console.error("تعذّر تحديث حالة دليل التأشيرة:", err);
       }
     }
 
-    // Event bindings for country & visa type synchronization
     btnItaly.addEventListener("click", () => setCountry("italy"));
     btnSpain.addEventListener("click", () => setCountry("spain"));
     btnStudies.addEventListener("click", () => setVisaType("studies"));
     btnScientific.addEventListener("click", () => setVisaType("scientific"));
 
-    // Event bindings for navigation tabs
     tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => setTab(btn.dataset.tab));
     });
 
-    // Ensure clicking the PDF link opens the URL cleanly without triggering parent tab logic
     formulaDownloadLink.addEventListener("click", (e) => {
       e.stopPropagation();
     });
 
-    // Initial render: Italy + Studies + Italy PDF link + Italy extra info
     render();
   </script>
 </body>
