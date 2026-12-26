@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوابة دليل التأشيرات — إيطاليا (دراسية) وإسبانيا (علمية)</title>
+  <title>بوابة دليل التأشيرات — إيطاليا، إسبانيا، البرتغال، فرنسا وتركيا</title>
   <style>
     /* Base neutral palette & shared design tokens */
     :root {
@@ -41,6 +41,33 @@
       --accent-soft: #fdecec;
       --accent-border: #f0a8a8;
       --accent-text: #8f1616;
+    }
+
+    /* Portugal Atlantic teal theme */
+    body[data-country="portugal"] {
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #e6f4f2;
+      --accent-border: #99d5cf;
+      --accent-text: #0f5c56;
+    }
+
+    /* France royal blue theme */
+    body[data-country="france"] {
+      --accent: #1e40af;
+      --accent-hover: #1e3a8a;
+      --accent-soft: #eff4ff;
+      --accent-border: #b4c9f8;
+      --accent-text: #1b3896;
+    }
+
+    /* Turkey deep burgundy theme */
+    body[data-country="turkey"] {
+      --accent: #9f1239;
+      --accent-hover: #881337;
+      --accent-soft: #fff1f4;
+      --accent-border: #f3b4c4;
+      --accent-text: #881337;
     }
 
     *, *::before, *::after {
@@ -112,8 +139,35 @@
         url("https://commons.wikimedia.org/wiki/Special:FilePath/Gran_V%C3%ADa_%28Madrid%29_1.jpg?width=1600");
     }
 
+    .hero-bg--portugal {
+      background-color: #0b3b36;
+      background-image:
+        radial-gradient(circle at 18% 28%, rgba(250, 204, 21, 0.20), transparent 46%),
+        radial-gradient(circle at 82% 72%, rgba(20, 184, 166, 0.28), transparent 52%),
+        linear-gradient(125deg, #0b4a43 0%, #102b2a 58%, #3c1e1d 100%);
+    }
+
+    .hero-bg--france {
+      background-color: #13224a;
+      background-image:
+        radial-gradient(circle at 16% 24%, rgba(239, 68, 68, 0.20), transparent 44%),
+        radial-gradient(circle at 80% 70%, rgba(96, 165, 250, 0.26), transparent 52%),
+        linear-gradient(125deg, #16306e 0%, #101d3b 62%, #3a1926 100%);
+    }
+
+    .hero-bg--turkey {
+      background-color: #460b1d;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(251, 191, 36, 0.16), transparent 44%),
+        radial-gradient(circle at 82% 72%, rgba(225, 29, 72, 0.28), transparent 52%),
+        linear-gradient(125deg, #6b112c 0%, #2a0d17 62%, #1b1116 100%);
+    }
+
     body[data-country="italy"] .hero-bg--italy,
-    body[data-country="spain"] .hero-bg--spain {
+    body[data-country="spain"] .hero-bg--spain,
+    body[data-country="portugal"] .hero-bg--portugal,
+    body[data-country="france"] .hero-bg--france,
+    body[data-country="turkey"] .hero-bg--turkey {
       opacity: 1;
       transform: scale(1);
     }
@@ -179,7 +233,7 @@
 
     .controls-top-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 16px;
       margin-bottom: 16px;
       padding-bottom: 16px;
@@ -506,6 +560,58 @@
       background: var(--accent-hover);
     }
 
+    /* Ready-to-fill empty-state panel for newly added countries */
+    .placeholder-panel-card {
+      grid-column: 1 / -1;
+      background: var(--accent-soft);
+      border: 1.5px dashed var(--accent-border);
+      border-radius: 10px;
+      padding: 22px 20px;
+      text-align: right;
+    }
+
+    .placeholder-panel-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--accent-text);
+    }
+
+    .placeholder-panel-card p {
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .placeholder-panel-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .placeholder-meta {
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .placeholder-panel-card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82em;
+      direction: ltr;
+      unicode-bidi: isolate;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+
+    .tab-status-note {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
     /* Responsive adjustments */
     @media (max-width: 860px) {
       .hostels-grid {
@@ -551,7 +657,8 @@
         text-shadow: none;
       }
       .control-deck,
-      .hostels-section {
+      .hostels-section,
+      .placeholder-panel-card {
         box-shadow: none;
         border-color: #ccc;
       }
@@ -564,6 +671,9 @@
     <header class="site-header" id="visaPortalHero">
       <div class="hero-bg hero-bg--italy" aria-hidden="true"></div>
       <div class="hero-bg hero-bg--spain" aria-hidden="true"></div>
+      <div class="hero-bg hero-bg--portugal" aria-hidden="true"></div>
+      <div class="hero-bg hero-bg--france" aria-hidden="true"></div>
+      <div class="hero-bg hero-bg--turkey" aria-hidden="true"></div>
 
       <div class="header-top">
         <div class="hero-text">
@@ -602,8 +712,36 @@
               </svg>
               إسبانيا
             </button>
+            <button type="button" class="choice-btn" id="btnPortugal" data-country="portugal" aria-pressed="false">
+              <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
+                <rect width="1.2" height="2" x="0" fill="#006600"/>
+                <rect width="1.8" height="2" x="1.2" fill="#ff0000"/>
+                <circle cx="1.2" cy="1" r="0.38" fill="#ffcc00"/>
+                <rect x="1.06" y="0.82" width="0.28" height="0.36" rx="0.06" fill="#d52b1e"/>
+                <rect x="1.12" y="0.88" width="0.16" height="0.24" rx="0.04" fill="#ffffff"/>
+                <rect x="1.16" y="0.93" width="0.08" height="0.14" fill="#003399"/>
+              </svg>
+              البرتغال
+            </button>
+            <button type="button" class="choice-btn" id="btnFrance" data-country="france" aria-pressed="false">
+              <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
+                <rect width="1" height="2" x="0" fill="#002395"/>
+                <rect width="1" height="2" x="1" fill="#ffffff"/>
+                <rect width="1" height="2" x="2" fill="#ed2939"/>
+              </svg>
+              فرنسا
+            </button>
+            <button type="button" class="choice-btn" id="btnTurkey" data-country="turkey" aria-pressed="false">
+              <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
+                <rect width="3" height="2" fill="#e30a17"/>
+                <circle cx="1.08" cy="1" r="0.5" fill="#ffffff"/>
+                <circle cx="1.22" cy="1" r="0.4" fill="#e30a17"/>
+                <polygon points="1.700,1.000 1.866,0.946 1.866,0.772 1.968,0.913 2.134,0.859 2.032,1.000 2.134,1.141 1.968,1.087 1.866,1.228 1.866,1.054" fill="#ffffff"/>
+              </svg>
+              تركيا
+            </button>
           </div>
-          <div class="sync-note" lang="ar">اختيار البلد يحدّد تلقائيًا نوع التأشيرة.</div>
+          <div class="sync-note" lang="ar">اختيار البلد يحدّث القسم والبيانات الخاصة به (المزامنة التلقائية لنوع التأشيرة مفعّلة حاليًا لإيطاليا وإسبانيا).</div>
         </div>
 
         <!-- Step 2: Visa Type (Auto-synced) -->
@@ -628,7 +766,7 @@
       <div class="nav-tabs" role="tablist" aria-label="أقسام معلومات التأشيرة">
         <div class="nav-btn active" role="tab" tabindex="0" id="tabDocs" aria-selected="true" data-tab="docs">
           <span class="nav-title">3. وثائق التأشيرة</span>
-          <ul class="simple-doc-list">
+          <ul class="simple-doc-list" id="docsListItalySpain">
             <li>شهادة التسجيل في الدكتوراه بالفرنسية</li>
             <li>ورقة تمويل التربص من الجامعة</li>
             <li>شهادة الميلاد بالفرنسية</li>
@@ -643,18 +781,30 @@
             <li>ورقة الموعد المحجوز عبر التطبيق</li>
             <li>كشف حساب بريدي لمدة 6 أشهر</li>
           </ul>
+          <ul class="simple-doc-list" id="docsListPlaceholder" hidden>
+            <li>لم تُضَف قائمة وثائق مخصّصة <span id="docsPlaceholderFor">لهذا البلد</span> بعد.</li>
+            <li>تختلف الوثائق المطلوبة عادةً حسب نوع التأشيرة ومدة الإقامة والجهة القنصلية المختصة.</li>
+            <li>يُرجى التحقق من القائمة الرسمية المحدّثة عبر موقع السفارة أو القنصلية قبل إضافة البنود هنا.</li>
+          </ul>
         </div>
 
         <div class="nav-btn" role="tab" tabindex="-1" id="tabForms" aria-selected="false" data-tab="forms">
           <span class="nav-title">4. الاستمارة المطلوب تعبئتها</span>
-          <span class="form-download-note">انقر <a id="formulaDownloadLink" href="https://ambalgeri.esteri.it/wp-content/uploads/2023/06/formulario_visto_schengen__fra-ita.pdf" target="_blank" rel="noopener noreferrer">هنا</a> للتحميل (<span id="formulaCountryLabel">ملف PDF لإيطاليا</span>)</span>
+          <span class="form-download-note" id="formulaDownloadNote">انقر <a id="formulaDownloadLink" href="https://ambalgeri.esteri.it/wp-content/uploads/2023/06/formulario_visto_schengen__fra-ita.pdf" target="_blank" rel="noopener noreferrer">هنا</a> للتحميل (<span id="formulaCountryLabel">ملف PDF لإيطاليا</span>)</span>
+          <span class="form-download-note" id="formulaPlaceholderNote" hidden>لم يُضَف رابط الاستمارة الرسمية <span id="formulaPlaceholderFor">لهذا البلد</span> بعد — أضف الرابط الموثّق داخل <code>VISA_DATA</code> في الكود.</span>
         </div>
 
         <div class="nav-btn" role="tab" tabindex="-1" id="tabInfo" aria-selected="false" data-tab="info">
           <span class="nav-title">5. معلومات إضافية</span>
-          <ul class="simple-doc-list">
-            <li id="extraInfoCountry">يمكنك حجز موعد عبر تطبيق VFS Global لفيزا إيطاليا باستخدام بطاقتك الذهبية.</li>
+          <ul class="simple-doc-list" id="extraInfoListItalySpain">
+            <li id="extraInfoCountry"><span id="bookingPrefix">يمكنك حجز موعد عبر </span><a id="bookingLink" href="https://play.google.com/store/apps/details?id=com.vfs.italyglobal&amp;pcampaignid=web_share" target="_blank" rel="noopener noreferrer" title="تحميل تطبيق VFS Global لفيزا إيطاليا على Google Play" aria-label="تحميل تطبيق VFS Global لفيزا إيطاليا على Google Play (يفتح في نافذة جديدة)">تطبيق VFS Global</a><span id="bookingSuffix"> لفيزا إيطاليا باستخدام بطاقتك الذهبية.</span></li>
             <li>تواريخ ورقة تمويل التربص، رسالة الاستقبال، Billet telex، وضمان السفر يجب أن تكون متطابقة.</li>
+            <li>الهوستيلات المقترحة  تم تجربتها من قبل طلبة الدكتوراه الجزائريين خصوصا تلك المخصصة للاناث فقط، لكن هذه الهوستيلات لا تربطنا معها أي علاقة وبالتالي لا نتحمل مسؤولية أي مشكل يحدث معهم.</li>
+          </ul>
+          <ul class="simple-doc-list" id="extraInfoListPlaceholder" hidden>
+            <li>لم يُضَف رابط حجز موعد التأشيرة <span id="bookingPlaceholderFor">لهذا البلد</span> بعد — يمكنك إضافته داخل <code>VISA_DATA</code> في الكود.</li>
+            <li>تختلف شروط الحجز، الدفع، والرسوم من بلد إلى آخر؛ يُنصح بمراجعة الموقع الرسمي للسفارة أو القنصلية قبل التقديم.</li>
+            <li>أضف هنا أي ملاحظات وتنبيهات موثوقة خاصّة <span id="notesPlaceholderFor">بهذا البلد</span> بعد التحقق منها.</li>
           </ul>
         </div>
       </div>
@@ -666,7 +816,7 @@
         <div class="hostels-header">
           <div>
             <h2 id="hostelsHeading">بيوت الشباب المقترحة — روما (إيطاليا)</h2>
-            <p class="hostels-subtitle">خيارات إقامة شائعة للطلاب والباحثين عبر Booking.com</p>
+            <p class="hostels-subtitle" id="hostelsSubtitle">خيارات إقامة شائعة للطلاب والباحثين عبر Booking.com</p>
           </div>
           <span class="hostels-count-badge" id="hostelsCount">3 خيارات في إيطاليا</span>
         </div>
@@ -801,33 +951,156 @@
             </a>
           </article>
         </div>
+
+        <!-- Portugal Hostels (shown ONLY when Portugal is selected) -->
+        <div class="hostels-grid" data-country-panel="portugal" hidden>
+          <article class="placeholder-panel-card">
+            <h3>قسم البرتغال جاهز للإضافة</h3>
+            <p>لم تُضَف بعد خيارات سكن أو بيوت شباب موثّقة لـ<strong>البرتغال</strong>. يُنصح بالتحقق من الأسعار والتوفر وسياسات الإلغاء وموقع السكن مباشرة عبر منصة الحجز الرسمية قبل الإدراج.</p>
+            <p class="placeholder-meta">لإضافة بطاقات جديدة لاحقًا، أدرجها داخل الحاوية <code>data-country-panel=&quot;portugal&quot;</code> مع استبدال الرابط والنص بالبيانات الفعلية (يوجد قالب HTML معلّق داخل الكود).</p>
+          </article>
+          <!-- قالب جاهز لإضافة بيت شباب أو فندق في البرتغال:
+          <article class="hostel-card">
+            <div class="hostel-card-top">
+              <div class="card-tags">
+                <span class="city-tag">المدينة · البرتغال</span>
+              </div>
+              <h3>
+                <a class="hostel-name-link" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">اسم السكن</a>
+              </h3>
+              <p class="hostel-desc">المدينة · وصف موجز لخيار الإقامة</p>
+            </div>
+            <a class="booking-btn" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">
+              عرض على Booking.com <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          -->
+        </div>
+        <!-- France Hostels (shown ONLY when France is selected) -->
+        <div class="hostels-grid" data-country-panel="france" hidden>
+          <article class="placeholder-panel-card">
+            <h3>قسم فرنسا جاهز للإضافة</h3>
+            <p>لم تُضَف بعد خيارات سكن أو بيوت شباب موثّقة لـ<strong>فرنسا</strong>. يُنصح بالتحقق من الأسعار والتوفر وسياسات الإلغاء وموقع السكن مباشرة عبر منصة الحجز الرسمية قبل الإدراج.</p>
+            <p class="placeholder-meta">لإضافة بطاقات جديدة لاحقًا، أدرجها داخل الحاوية <code>data-country-panel=&quot;france&quot;</code> مع استبدال الرابط والنص بالبيانات الفعلية (يوجد قالب HTML معلّق داخل الكود).</p>
+          </article>
+          <!-- قالب جاهز لإضافة بيت شباب أو فندق في فرنسا:
+          <article class="hostel-card">
+            <div class="hostel-card-top">
+              <div class="card-tags">
+                <span class="city-tag">المدينة · فرنسا</span>
+              </div>
+              <h3>
+                <a class="hostel-name-link" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">اسم السكن</a>
+              </h3>
+              <p class="hostel-desc">المدينة · وصف موجز لخيار الإقامة</p>
+            </div>
+            <a class="booking-btn" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">
+              عرض على Booking.com <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          -->
+        </div>
+        <!-- Turkey Hostels (shown ONLY when Turkey is selected) -->
+        <div class="hostels-grid" data-country-panel="turkey" hidden>
+          <article class="placeholder-panel-card">
+            <h3>قسم تركيا جاهز للإضافة</h3>
+            <p>لم تُضَف بعد خيارات سكن أو بيوت شباب موثّقة لـ<strong>تركيا</strong>. يُنصح بالتحقق من الأسعار والتوفر وسياسات الإلغاء وموقع السكن مباشرة عبر منصة الحجز الرسمية قبل الإدراج.</p>
+            <p class="placeholder-meta">لإضافة بطاقات جديدة لاحقًا، أدرجها داخل الحاوية <code>data-country-panel=&quot;turkey&quot;</code> مع استبدال الرابط والنص بالبيانات الفعلية (يوجد قالب HTML معلّق داخل الكود).</p>
+          </article>
+          <!-- قالب جاهز لإضافة بيت شباب أو فندق في تركيا:
+          <article class="hostel-card">
+            <div class="hostel-card-top">
+              <div class="card-tags">
+                <span class="city-tag">المدينة · تركيا</span>
+              </div>
+              <h3>
+                <a class="hostel-name-link" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">اسم السكن</a>
+              </h3>
+              <p class="hostel-desc">المدينة · وصف موجز لخيار الإقامة</p>
+            </div>
+            <a class="booking-btn" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">
+              عرض على Booking.com <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          -->
+        </div>
       </section>
     </main>
   </div>
 
   <script>
-    // Configuration for both visa countries, PDF formula URLs, booking info, and hostels header
+    // Configuration for all supported visa countries
     const VISA_DATA = {
       italy: {
+        isConfigured: true,
         label: "إيطاليا · تأشيرة دراسية (النوع C)",
         syncNote: "مزامنة تلقائية: إيطاليا ← دراسية (النقر على «علمية» يحوّل إلى إسبانيا).",
         formulaUrl: "https://ambalgeri.esteri.it/wp-content/uploads/2023/06/formulario_visto_schengen__fra-ita.pdf",
         formulaLabel: "ملف PDF لإيطاليا",
         countryName: "إيطاليا",
-        bookingInfo: "يمكنك حجز موعد عبر تطبيق VFS Global لفيزا إيطاليا باستخدام بطاقتك الذهبية.",
+        bookingPrefix: "يمكنك حجز موعد عبر ",
+        bookingLinkText: "تطبيق VFS Global",
+        bookingUrl: "https://play.google.com/store/apps/details?id=com.vfs.italyglobal&pcampaignid=web_share",
+        bookingLinkTitle: "تحميل تطبيق VFS Global لفيزا إيطاليا على Google Play",
+        bookingSuffix: " لفيزا إيطاليا باستخدام بطاقتك الذهبية.",
         hostelsHeading: "بيوت الشباب المقترحة — روما (إيطاليا)",
+        hostelsSubtitle: "خيارات إقامة شائعة للطلاب والباحثين عبر Booking.com",
         hostelsCount: "3 خيارات في إيطاليا"
       },
       spain: {
+        isConfigured: true,
         label: "إسبانيا · تأشيرة علمية (النوع C)",
         syncNote: "مزامنة تلقائية: إسبانيا ← علمية (النقر على «دراسية» يحوّل إلى إيطاليا).",
         formulaUrl: "https://algeria.blsspainvisa.com/algiers/assets/pdf/schengen_visa_application_form-french.pdf",
         formulaLabel: "ملف PDF لإسبانيا",
         countryName: "إسبانيا",
-        bookingInfo: "يمكنك حجز موعد عبر موقع BLS international لفيزا إسبانيا.",
+        bookingPrefix: "يمكنك حجز موعد عبر ",
+        bookingLinkText: "موقع BLS international",
+        bookingUrl: "https://algeria.blsinternational.com/",
+        bookingLinkTitle: "فتح موقع BLS international لحجز موعد فيزا إسبانيا",
+        bookingSuffix: " لفيزا إسبانيا.",
         hostelsHeading: "بيوت الشباب المقترحة — مدريد (إسبانيا)",
+        hostelsSubtitle: "خيارات إقامة شائعة للطلاب والباحثين عبر Booking.com",
         hostelsCount: "5 خيارات في إسبانيا"
+      },
+      portugal: {
+        isConfigured: false,
+        countryName: "البرتغال",
+        countryForLabel: "للبرتغال",
+        countryWithLabel: "بالبرتغال",
+        defaultLabel: "البرتغال · قسم قيد الاستكمال",
+        syncNote: "لم تُضبط مزامنة تلقائية للبرتغال بعد — يمكنك تحديد نوع التأشيرة يدويًا والتحقق من المتطلبات الرسمية.",
+        hostelsHeading: "بيوت الشباب المقترحة — البرتغال",
+        hostelsSubtitle: "قسم جاهز لإضافة خيارات الإقامة المجرّبة وروابطها الرسمية",
+        hostelsCount: "قيد الإضافة"
+      },
+      france: {
+        isConfigured: false,
+        countryName: "فرنسا",
+        countryForLabel: "لفرنسا",
+        countryWithLabel: "بفرنسا",
+        defaultLabel: "فرنسا · قسم قيد الاستكمال",
+        syncNote: "لم تُضبط مزامنة تلقائية لفرنسا بعد — يمكنك تحديد نوع التأشيرة يدويًا والتحقق من المتطلبات الرسمية.",
+        hostelsHeading: "بيوت الشباب المقترحة — فرنسا",
+        hostelsSubtitle: "قسم جاهز لإضافة خيارات الإقامة المجرّبة وروابطها الرسمية",
+        hostelsCount: "قيد الإضافة"
+      },
+      turkey: {
+        isConfigured: false,
+        countryName: "تركيا",
+        countryForLabel: "لتركيا",
+        countryWithLabel: "بتركيا",
+        defaultLabel: "تركيا · قسم قيد الاستكمال",
+        syncNote: "لم تُضبط مزامنة تلقائية لتركيا بعد — يمكنك تحديد نوع التأشيرة يدويًا والتحقق من المتطلبات الرسمية.",
+        hostelsHeading: "بيوت الشباب المقترحة — تركيا",
+        hostelsSubtitle: "قسم جاهز لإضافة خيارات الإقامة المجرّبة وروابطها الرسمية",
+        hostelsCount: "قيد الإضافة"
       }
+    };
+
+    const VISA_TYPE_LABELS = {
+      studies: "تأشيرة دراسية",
+      scientific: "تأشيرة علمية"
     };
 
     // Application state
@@ -838,35 +1111,65 @@
     };
 
     // DOM references
-    const btnItaly = document.getElementById("btnItaly");
-    const btnSpain = document.getElementById("btnSpain");
+    const countryBtns = document.querySelectorAll("[data-country].choice-btn");
     const btnStudies = document.getElementById("btnStudies");
     const btnScientific = document.getElementById("btnScientific");
     const statusText = document.getElementById("statusText");
     const syncNote = document.getElementById("syncNote");
     const tabBtns = document.querySelectorAll(".nav-btn");
+
+    const docsListItalySpain = document.getElementById("docsListItalySpain");
+    const docsListPlaceholder = document.getElementById("docsListPlaceholder");
+    const docsPlaceholderFor = document.getElementById("docsPlaceholderFor");
+
+    const formulaDownloadNote = document.getElementById("formulaDownloadNote");
     const formulaDownloadLink = document.getElementById("formulaDownloadLink");
     const formulaCountryLabel = document.getElementById("formulaCountryLabel");
-    const extraInfoCountry = document.getElementById("extraInfoCountry");
+    const formulaPlaceholderNote = document.getElementById("formulaPlaceholderNote");
+    const formulaPlaceholderFor = document.getElementById("formulaPlaceholderFor");
+
+    const extraInfoListItalySpain = document.getElementById("extraInfoListItalySpain");
+    const bookingPrefix = document.getElementById("bookingPrefix");
+    const bookingLink = document.getElementById("bookingLink");
+    const bookingSuffix = document.getElementById("bookingSuffix");
+    const extraInfoListPlaceholder = document.getElementById("extraInfoListPlaceholder");
+    const bookingPlaceholderFor = document.getElementById("bookingPlaceholderFor");
+    const notesPlaceholderFor = document.getElementById("notesPlaceholderFor");
+
     const hostelsHeading = document.getElementById("hostelsHeading");
+    const hostelsSubtitle = document.getElementById("hostelsSubtitle");
     const hostelsCount = document.getElementById("hostelsCount");
     const hostelPanels = document.querySelectorAll("[data-country-panel]");
 
     /**
-     * Select country and auto-sync visa type.
+     * Select country. Auto-sync visa type for Italy/Spain; leave unforced for newly added countries.
      */
     function setCountry(country) {
-      state.country = country === "spain" ? "spain" : "italy";
-      state.visaType = state.country === "spain" ? "scientific" : "studies";
+      const nextCountry = Object.prototype.hasOwnProperty.call(VISA_DATA, country) ? country : "italy";
+      state.country = nextCountry;
+
+      if (nextCountry === "italy") {
+        state.visaType = "studies";
+      } else if (nextCountry === "spain") {
+        state.visaType = "scientific";
+      } else {
+        state.visaType = null;
+      }
+
       render();
     }
 
     /**
-     * Select visa type and auto-sync country.
+     * Select visa type. Preserves Italy <-> Spain auto-sync without bouncing away from other countries.
      */
     function setVisaType(type) {
-      state.visaType = type === "scientific" ? "scientific" : "studies";
-      state.country = state.visaType === "scientific" ? "spain" : "italy";
+      const normalized = type === "scientific" ? "scientific" : "studies";
+      state.visaType = normalized;
+
+      if (state.country === "italy" || state.country === "spain") {
+        state.country = normalized === "scientific" ? "spain" : "italy";
+      }
+
       render();
     }
 
@@ -895,6 +1198,7 @@
      */
     function renderHostels(cfg) {
       hostelsHeading.textContent = cfg.hostelsHeading;
+      hostelsSubtitle.textContent = cfg.hostelsSubtitle;
       hostelsCount.textContent = cfg.hostelsCount;
 
       hostelPanels.forEach((panel) => {
@@ -907,31 +1211,64 @@
      */
     function render() {
       try {
-        const isItaly = state.country === "italy";
         const cfg = VISA_DATA[state.country];
 
         document.body.dataset.country = state.country;
 
-        btnItaly.classList.toggle("active", isItaly);
-        btnItaly.setAttribute("aria-pressed", String(isItaly));
-        btnSpain.classList.toggle("active", !isItaly);
-        btnSpain.setAttribute("aria-pressed", String(!isItaly));
+        countryBtns.forEach((btn) => {
+          const isActive = btn.dataset.country === state.country;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", String(isActive));
+        });
 
         btnStudies.classList.toggle("active", state.visaType === "studies");
         btnStudies.setAttribute("aria-pressed", String(state.visaType === "studies"));
         btnScientific.classList.toggle("active", state.visaType === "scientific");
         btnScientific.setAttribute("aria-pressed", String(state.visaType === "scientific"));
 
-        statusText.textContent = cfg.label;
-        syncNote.textContent = cfg.syncNote;
+        if (cfg.isConfigured) {
+          statusText.textContent = cfg.label;
+          syncNote.textContent = cfg.syncNote;
 
-        const linkTitle = `تحميل استمارة تأشيرة ${cfg.countryName} (PDF)`;
-        formulaDownloadLink.href = cfg.formulaUrl;
-        formulaDownloadLink.title = linkTitle;
-        formulaDownloadLink.setAttribute("aria-label", linkTitle);
-        formulaCountryLabel.textContent = cfg.formulaLabel;
+          docsListItalySpain.hidden = false;
+          docsListPlaceholder.hidden = true;
 
-        extraInfoCountry.textContent = cfg.bookingInfo;
+          formulaDownloadNote.hidden = false;
+          formulaPlaceholderNote.hidden = true;
+          const linkTitle = `تحميل استمارة تأشيرة ${cfg.countryName} (PDF)`;
+          formulaDownloadLink.href = cfg.formulaUrl;
+          formulaDownloadLink.title = linkTitle;
+          formulaDownloadLink.setAttribute("aria-label", linkTitle);
+          formulaCountryLabel.textContent = cfg.formulaLabel;
+
+          extraInfoListItalySpain.hidden = false;
+          extraInfoListPlaceholder.hidden = true;
+          bookingPrefix.textContent = cfg.bookingPrefix;
+          bookingLink.href = cfg.bookingUrl;
+          bookingLink.textContent = cfg.bookingLinkText;
+          bookingLink.title = cfg.bookingLinkTitle;
+          bookingLink.setAttribute("aria-label", `${cfg.bookingLinkTitle} (يفتح في نافذة جديدة)`);
+          bookingSuffix.textContent = cfg.bookingSuffix;
+        } else {
+          const selectedTypeText = state.visaType ? VISA_TYPE_LABELS[state.visaType] : null;
+          statusText.textContent = selectedTypeText
+            ? `${cfg.countryName} · ${selectedTypeText} (قيد الاستكمال)`
+            : cfg.defaultLabel;
+          syncNote.textContent = cfg.syncNote;
+
+          docsListItalySpain.hidden = true;
+          docsListPlaceholder.hidden = false;
+          docsPlaceholderFor.textContent = cfg.countryForLabel;
+
+          formulaDownloadNote.hidden = true;
+          formulaPlaceholderNote.hidden = false;
+          formulaPlaceholderFor.textContent = cfg.countryForLabel;
+
+          extraInfoListItalySpain.hidden = true;
+          extraInfoListPlaceholder.hidden = false;
+          bookingPlaceholderFor.textContent = cfg.countryForLabel;
+          notesPlaceholderFor.textContent = cfg.countryWithLabel;
+        }
 
         renderTabs();
         renderHostels(cfg);
@@ -940,14 +1277,16 @@
       }
     }
 
-    btnItaly.addEventListener("click", () => setCountry("italy"));
-    btnSpain.addEventListener("click", () => setCountry("spain"));
+    countryBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setCountry(btn.dataset.country));
+    });
     btnStudies.addEventListener("click", () => setVisaType("studies"));
     btnScientific.addEventListener("click", () => setVisaType("scientific"));
 
     tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => setTab(btn.dataset.tab));
       btn.addEventListener("keydown", (e) => {
+        if (e.target.closest("a")) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           setTab(btn.dataset.tab);
@@ -956,6 +1295,10 @@
     });
 
     formulaDownloadLink.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+
+    bookingLink.addEventListener("click", (e) => {
       e.stopPropagation();
     });
 
